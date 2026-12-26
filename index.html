@@ -1,0 +1,2136 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>雨時々エビフライ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%A4%3C/text%3E%3C/svg%3E">
+
+<style>
+body{
+  margin:0;
+  background:#fff1c7;
+  font-family:sans-serif;
+  text-align:center;
+}
+
+#volumeBar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:15px;
+}
+
+#titleScreen{
+  position:relative;
+  padding:40px 20px 30px;
+  min-height:480px;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+#titleBg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  z-index:0;
+  border:none;
+  border-radius:0;
+  margin-top:0;
+  background:none;
+  cursor:pointer;
+}
+
+#titleContent{
+  position:relative;
+  z-index:1;
+}
+
+#titleScreen h1{
+  font-size:46px;
+  margin:0 0 10px;
+  letter-spacing:1px;
+  text-shadow:0 2px 6px rgba(255,255,255,0.9),0 0 14px rgba(255,255,255,0.9);
+}
+
+#titleScreen p.sub{
+  font-size:16px;
+  color:#333;
+  margin:0 0 10px;
+  text-shadow:0 1px 4px rgba(255,255,255,0.9);
+}
+
+.titleButtons{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin-top:20px;
+}
+
+.titleButtons button{
+  font-size:22px;
+  padding:14px 34px;
+  border:none;
+  border-radius:18px;
+  background:#ffb347;
+  font-weight:bold;
+  min-width:260px;
+}
+
+#phoneModeBtn{
+  background:#a8e6cf;
+}
+
+#howToBtn{
+  background:#7ec8ff;
+}
+
+#howToScreen{
+  padding:30px 20px;
+}
+
+#howToScreen ol{
+  text-align:left;
+  max-width:480px;
+  margin:14px auto;
+  font-size:16px;
+  line-height:1.6;
+}
+
+#howToScreen button{
+  font-size:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:14px;
+  background:#aaa;
+  font-weight:bold;
+}
+
+#fsWrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+#fsTopBar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+#main{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:16px;
+}
+
+.panel{
+  width:270px;
+  background:white;
+  border:3px solid #333;
+  border-radius:14px;
+  padding:10px;
+  margin-top:10px;
+}
+
+#rankingPanel{
+  width:150px;
+}
+
+body.phone-mode #rankingPanel{
+  width:92%;
+  max-width:380px;
+}
+
+#priceTablePanel{
+  width:290px;
+}
+
+body.phone-mode #priceTablePanel{
+  width:92%;
+  max-width:380px;
+  height:auto !important;
+}
+
+canvas{
+  background:linear-gradient(#bdefff,#fff7dd);
+  border:4px solid #333;
+  border-radius:16px;
+  margin-top:10px;
+  max-width:100%;
+  height:auto;
+}
+
+.smallBtn{
+  font-size:16px;
+  padding:10px 14px;
+  margin:5px;
+  border-radius:12px;
+  background:#ff8888;
+}
+
+.confirmBtn{
+  background:#ff5555;
+}
+
+.cancelBtn{
+  background:#aaa;
+}
+
+.modePanel{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:white;
+  border:3px solid #333;
+  border-radius:14px;
+  padding:6px;
+}
+
+.modeBtn{
+  font-size:15px;
+  padding:12px 18px;
+  margin:0;
+  border-radius:10px;
+  background:#eee;
+  border:2px solid transparent;
+  font-weight:bold;
+  color:#333;
+}
+
+#modeEasy.active{background:#9ee6a8;border:2px solid #333;}
+#modeNormal.active{background:#ffd166;border:2px solid #333;}
+#modeHard.active{background:#ff8a8a;border:2px solid #333;}
+
+.modeBtn:disabled{
+  opacity:0.4;
+  cursor:not-allowed;
+}
+
+#fullscreenBtn{
+  font-size:18px;
+  padding:14px 24px;
+  background:#a8e6cf;
+  border:none;
+  border-radius:18px;
+  font-weight:bold;
+}
+
+#homeBtn{
+  font-size:18px;
+  padding:14px 20px;
+  background:#ffd166;
+  border:none;
+  border-radius:18px;
+  font-weight:bold;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+th:nth-child(1),td:nth-child(1){
+  width:75px;
+  white-space:normal;
+  word-break:break-word;
+}
+
+th:nth-child(2),td:nth-child(2){
+  width:auto;
+}
+
+td,th{
+  border:1px solid #333;
+  padding:4px;
+  font-size:12.5px;
+  word-break:break-word;
+}
+
+.special-row td{
+  background:#fff8b8;
+  font-weight:bold;
+}
+
+.plate-row td{
+  font-size:17px;
+  font-weight:bold;
+  background:#eaf7ff;
+}
+
+.candy-row td{
+  background:#ffdede;
+  font-weight:bold;
+}
+
+.poison-row td{
+  background:#e4d4ff;
+  font-weight:bold;
+}
+
+#confirmBox{
+  display:none;
+  background:#fff0f0;
+  border:2px solid #d33;
+  border-radius:12px;
+  padding:8px;
+  margin-top:8px;
+  font-size:14px;
+}
+
+#stage{
+  display:inline-block;
+}
+
+#canvasWrap{
+  position:relative;
+  display:inline-block;
+}
+
+#pauseBtn{
+  display:none;
+  position:absolute;
+  top:14px;
+  right:14px;
+  font-size:20px;
+  padding:8px 14px;
+  border:2px solid #333;
+  border-radius:10px;
+  background:#ffffffcc;
+  font-weight:bold;
+  z-index:5;
+}
+
+#phoneExitFsBtn{
+  display:none;
+  position:absolute;
+  top:14px;
+  left:14px;
+  font-size:15px;
+  padding:8px 12px;
+  border:2px solid #333;
+  border-radius:10px;
+  background:#ffffffcc;
+  font-weight:bold;
+  z-index:5;
+}
+
+#detailBtn{
+  display:none;
+  position:absolute;
+  top:80%;
+  left:50%;
+  transform:translate(-50%,0);
+  font-size:18px;
+  padding:10px 26px;
+  border:2px solid #333;
+  border-radius:12px;
+  background:#ffe066;
+  font-weight:bold;
+  z-index:7;
+}
+
+#detailModal{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.5);
+  border-radius:16px;
+  z-index:8;
+}
+
+#detailList{
+  list-style:none;
+  margin:0;
+  padding:0;
+  text-align:left;
+  font-size:17px;
+  line-height:1.7;
+  max-height:50vh;
+  overflow-y:auto;
+}
+
+#pauseModal{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.4);
+  border-radius:16px;
+  z-index:6;
+}
+
+.pauseBox{
+  background:white;
+  border:3px solid #333;
+  border-radius:14px;
+  padding:26px 34px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.pauseBox button{
+  font-size:20px;
+  padding:12px 26px;
+  border:none;
+  border-radius:12px;
+  background:#ffb347;
+  font-weight:bold;
+}
+
+.pauseHint{
+  margin:0;
+  font-size:13px;
+  color:#666;
+  text-align:center;
+}
+
+.controls{
+  display:none;
+  align-items:center;
+  gap:0;
+  margin-top:8px;
+  box-sizing:border-box;
+  padding:0 4px;
+}
+
+body.phone-mode .controls{
+  display:flex;
+}
+
+.moveBtn{
+  flex:1;
+  background:#7ec8ff;
+  font-size:20px;
+  padding:8px 6px;
+  border:none;
+  border-radius:14px;
+  font-weight:bold;
+}
+
+body.playing .controls .moveBtn{
+  font-size:30px;
+  padding:12px 6px;
+}
+
+#phoneStartBtn{
+  flex:0 0 auto;
+  background:#ffb347;
+  font-size:16px;
+  padding:8px 14px;
+  margin:0 6px;
+  border:none;
+  border-radius:14px;
+  font-weight:bold;
+}
+
+body.phone-mode #main{
+  flex-direction:column;
+  align-items:center;
+}
+
+body.phone-mode .panel{
+  width:92%;
+  max-width:380px;
+  margin-top:8px;
+}
+
+#appRoot:fullscreen{
+  background:#fff1c7;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  overflow:auto;
+  padding-top:10px;
+  box-sizing:border-box;
+}
+
+#appRoot:fullscreen #titleScreen,
+#appRoot:fullscreen #howToScreen,
+#appRoot:fullscreen #gameArea{
+  width:100%;
+  box-sizing:border-box;
+}
+
+#appRoot:fullscreen #titleScreen{
+  flex:1;
+}
+
+#appRoot:fullscreen #main{
+  flex-wrap:nowrap;
+}
+
+#appRoot:fullscreen canvas{
+  max-height:70vh;
+  width:auto;
+  height:auto;
+}
+
+body.phone-mode #appRoot:fullscreen #fsTopBar{
+  display:none;
+}
+
+body.phone-mode #appRoot:fullscreen #main .panel{
+  display:none;
+}
+
+body.phone-mode #appRoot:fullscreen canvas{
+  max-height:88vh;
+}
+</style>
+</head>
+
+<body>
+
+<div id="appRoot">
+
+<div id="titleScreen">
+  <canvas id="titleBg"></canvas>
+  <div id="titleContent">
+    <h1>雨時々エビフライ</h1>
+    <p class="sub">落ちてくる食材をキャッチしてCOUNTERまで届けよう！</p>
+    <div class="titleButtons">
+      <button onclick="beginGameScreen(false)">🍳 ゲームスタート</button>
+      <button id="howToBtn" onclick="showHowTo()">❓ 遊び方</button>
+      <button id="phoneModeBtn" onclick="beginGameScreen(true)">📱 スマホでプレイ</button>
+    </div>
+  </div>
+</div>
+
+<div id="howToScreen" style="display:none;">
+  <h2>遊び方</h2>
+  <ol>
+    <li>← → キー（または A / D キー、スマホでは画面のボタン）でプレイヤーを左右に動かします</li>
+    <li>降ってくる食べ物をキャッチし、COUNTERまで運ぶと得点になります</li>
+    <li>🍽️ 皿：一度に持てる数が+1され、皿も大きくなります</li>
+    <li>🍬 キャンディー：10秒間スピードアップし、その間は毒をキャッチしなくなります</li>
+    <li>🧪 あやしい薬：キャッチはできますが、COUNTERに届けると減点されます。キャッチしないのが安全です</li>
+    <li>👑 高級フルコース：たまに出現する高得点アイテムです</li>
+  </ol>
+  <button onclick="hideHowTo()">戻る</button>
+</div>
+
+<div id="gameArea" style="display:none;">
+<div id="fsWrapper">
+
+<div id="fsTopBar">
+<button id="homeBtn" onclick="restartFromTitle()">🏠 ホーム</button>
+<div id="volumeBar">
+  <label>🔊 <input type="range" id="volumeSlider" min="0" max="100" value="80" oninput="setVolume(this.value)"></label>
+</div>
+<div class="modePanel" id="modePanel">
+ <button class="modeBtn" id="modeEasy" onclick="setMode('easy')">イージー</button>
+ <button class="modeBtn" id="modeNormal" onclick="setMode('normal')">ノーマル</button>
+ <button class="modeBtn" id="modeHard" onclick="setMode('hard')">ハード</button>
+</div>
+<button id="fullscreenBtn" onclick="toggleFullscreen()">⛶ 全画面</button>
+</div>
+
+<div id="main">
+
+<div class="panel" id="rankingPanel">
+<h3 id="rankingTitle">スコア</h3>
+<ol id="ranking"></ol>
+
+<button class="smallBtn" onclick="showDeleteConfirm()">削除</button>
+
+<div id="confirmBox">
+  <p>本当に消しますか？</p>
+  <button class="smallBtn confirmBtn" onclick="deleteRanking()">消去する</button>
+  <button class="smallBtn cancelBtn" onclick="hideDeleteConfirm()">やめる</button>
+</div>
+</div>
+
+<div id="stage">
+<div id="canvasWrap">
+<canvas id="game" width="900" height="540"></canvas>
+
+<button id="pauseBtn" onclick="togglePause()">⏸</button>
+
+<button id="phoneExitFsBtn" onclick="toggleFullscreen()">⛶ 全画面解除</button>
+
+<button id="detailBtn" onclick="showDetail()">詳細</button>
+
+<div id="pauseModal" style="display:none;">
+  <div class="pauseBox">
+    <button onclick="togglePause()">続ける</button>
+    <button onclick="restartToReady()">最初から</button>
+    <p class="pauseHint">Tab：閉じる　/　R：最初から</p>
+  </div>
+</div>
+
+<div id="detailModal" style="display:none;">
+  <div class="pauseBox">
+    <h3 style="margin:0 0 6px;">内訳</h3>
+    <ul id="detailList"></ul>
+    <button onclick="hideDetail()">閉じる</button>
+  </div>
+</div>
+</div>
+
+<div class="controls">
+<button class="moveBtn"
+onmousedown="pressDir('left')"
+onmouseup="releaseDir('left')"
+ontouchstart="pressDir('left')"
+ontouchend="releaseDir('left')">
+← 左
+</button>
+
+<button id="phoneStartBtn" onclick="startGame()">▶ スタート</button>
+
+<button class="moveBtn"
+onmousedown="pressDir('right')"
+onmouseup="releaseDir('right')"
+ontouchstart="pressDir('right')"
+ontouchend="releaseDir('right')">
+右 →
+</button>
+</div>
+</div>
+
+<div class="panel" id="priceTablePanel">
+<h3>値段表</h3>
+
+<table>
+<thead><tr><th>料理</th><th>点数/効果</th></tr></thead>
+<tbody id="scoreTableBody"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const rankingEl=document.getElementById("ranking");
+const confirmBox=document.getElementById("confirmBox");
+const fsWrapperEl=document.getElementById("appRoot");
+const appRootEl=document.getElementById("appRoot");
+
+let player,items,score,gameOver,kitchen,startTime;
+let keys={};
+let btn={left:false,right:false};
+let spawnTimer=0,timeLimit=60;
+let candyDropped=false,plateDropped=0,specialDropped=false,saved=false;
+let notice="",noticeTimer=0;
+let audioCtx=null;
+let candyBgmTimer=null;
+let flashTimer=0;
+let difficultyMode="normal";
+let bonusScore=0,baseScoreAtEnd=0;
+let masterVolume=0.8;
+let isPhoneMode=false;
+let gameMode="main";
+let titleHidden=false;
+let readyState=false;
+let paused=false;
+let foodCounts={};
+
+const foods=[
+ {emoji:"🍙",name:"おにぎり",price:10},
+ {emoji:"🍎",name:"りんご",price:15},
+ {emoji:"🍔",name:"ハンバーガー",price:30},
+ {emoji:"🍕",name:"ピザ",price:40},
+ {emoji:"🍤",name:"エビフライ",price:50},
+ {emoji:"🍰",name:"ケーキ",price:60},
+ {emoji:"🍣",name:"すし",price:80},
+ {emoji:"🥩",name:"ステーキ",price:100}
+];
+
+/* ---------- difficulty helpers ---------- */
+
+function foodMultiplier(){
+ return difficultyMode==="hard"?1.6:difficultyMode==="normal"?1.3:1.0;
+}
+
+function adjustedFoodPrice(base){
+ return Math.round(base*foodMultiplier()/5)*5;
+}
+
+function poisonPenalty(){
+ return -90;
+}
+
+function specialFoodPrice(){
+ return difficultyMode==="hard"?1200:difficultyMode==="normal"?1000:700;
+}
+
+function speedMultiplier(){
+ const elapsed=startTime?(Date.now()-startTime)/1000:0;
+ const progress=Math.min(1,elapsed/timeLimit);
+ const diffMult=difficultyMode==="hard"?1.2:difficultyMode==="normal"?1.05:1.0;
+ const timeMult=1+progress*0.6;
+ return diffMult*timeMult;
+}
+
+function setMode(mode){
+ difficultyMode=mode;
+ document.querySelectorAll(".modeBtn").forEach(b=>b.classList.remove("active"));
+ document.getElementById("mode"+mode.charAt(0).toUpperCase()+mode.slice(1)).classList.add("active");
+ renderScoreTable();
+ alignPriceTable();
+}
+
+function setModeButtonsEnabled(enabled){
+ document.querySelectorAll(".modeBtn").forEach(b=>b.disabled=!enabled);
+}
+
+function renderScoreTable(){
+ let html="";
+ foods.forEach(f=>{
+  html+="<tr><td>"+f.emoji+" "+f.name+"</td><td>"+adjustedFoodPrice(f.price)+"</td></tr>";
+ });
+
+ html+='<tr class="special-row"><td>👑 高級料理</td><td>'+specialFoodPrice()+"</td></tr>";
+
+ html+='<tr class="plate-row"><td>🍽️ 皿</td><td>最大取得数+1<br>皿巨大化</td></tr>';
+ html+='<tr class="candy-row"><td>🍬 キャンディー</td><td>10秒加速<br>毒をキャッチしなくなる</td></tr>';
+
+ if(difficultyMode!=="easy"){
+  html+='<tr class="poison-row"><td>🧪 あやしい薬</td><td>'+poisonPenalty()+"</td></tr>";
+ }
+
+ document.getElementById("scoreTableBody").innerHTML=html;
+}
+
+/* ---------- title / how-to / phone mode ---------- */
+
+function setupKitchen(){
+ const kw=Math.min(240,canvas.width-60);
+ kitchen={x:canvas.width/2-kw/2,y:canvas.height-120,w:kw,h:105};
+}
+
+function beginGameScreen(phone){
+ gameMode="main";
+ document.getElementById("modePanel").style.display="";
+ setMode(difficultyMode);
+
+ isPhoneMode=!!phone;
+ document.body.classList.toggle("phone-mode",isPhoneMode);
+
+ if(isPhoneMode){
+  canvas.width=380;
+  canvas.height=640;
+ }else{
+  canvas.width=900;
+  canvas.height=540;
+ }
+
+ setupKitchen();
+
+ stopTitleBg();
+ document.getElementById("titleScreen").style.display="none";
+ document.getElementById("howToScreen").style.display="none";
+ document.getElementById("gameArea").style.display="block";
+
+ updateRankingTitle();
+ loadRanking();
+
+ titleHidden=true;
+ readyState=true;
+ gameOver=false;
+ items=[];
+ player=null;
+ setModeButtonsEnabled(true);
+ updatePhoneStartBtn();
+ updatePauseBtn();
+ updateDetailBtn();
+ updatePhoneExitFsBtn();
+ requestAnimationFrame(readyLoop);
+ requestAnimationFrame(()=>requestAnimationFrame(alignPriceTable));
+ requestAnimationFrame(syncControlsWidth);
+}
+
+function showHowTo(){
+ stopTitleBg();
+ document.getElementById("titleScreen").style.display="none";
+ document.getElementById("howToScreen").style.display="block";
+}
+
+function hideHowTo(){
+ document.getElementById("howToScreen").style.display="none";
+ document.getElementById("titleScreen").style.display="block";
+ startTitleBg();
+}
+
+/* ---------- title screen decorative background ---------- */
+
+const titleCanvas=document.getElementById("titleBg");
+const titleCtx=titleCanvas.getContext("2d");
+let titleBgItems=[];
+let titleBgRunning=false;
+const titleBgEmojis=["🍙","🍎","🍔","🍕","🍤","🍰","🍣","🥩"];
+
+function resizeTitleBg(){
+ const rect=titleCanvas.getBoundingClientRect();
+ if(rect.width<10||rect.height<10)return;
+ titleCanvas.width=rect.width;
+ titleCanvas.height=rect.height;
+}
+
+function spawnTitleBgItem(fromTop){
+ titleBgItems.push({
+  emoji:titleBgEmojis[Math.floor(Math.random()*titleBgEmojis.length)],
+  x:Math.random()*titleCanvas.width,
+  y:fromTop?-30:Math.random()*titleCanvas.height,
+  speed:1+Math.random()*1.6,
+  size:24+Math.random()*14,
+  rot:Math.random()*Math.PI*2,
+  rotSpeed:(Math.random()-0.5)*0.02
+ });
+}
+
+function drawTitleCounter(){
+ const cx=titleCanvas.width/2;
+ const cy=titleCanvas.height-95;
+ const w=190,h=85;
+ titleCtx.fillStyle="#d7d7d7";
+ titleCtx.fillRect(cx-w/2-15,cy-55,w+30,32);
+ titleCtx.fillStyle="#8b5a36";
+ titleCtx.fillRect(cx-w/2,cy,w,h);
+ titleCtx.fillStyle="#dfe6e9";
+ titleCtx.fillRect(cx-w/2+14,cy+13,58,30);
+ titleCtx.fillStyle="#7f8c8d";
+ titleCtx.beginPath();
+ titleCtx.arc(cx-w/2+43,cy+28,15,0,Math.PI*2);
+ titleCtx.fill();
+ titleCtx.fillStyle="#333";
+ titleCtx.fillRect(cx+15,cy+12,60,26);
+ titleCtx.fillStyle="#ff6b35";
+ titleCtx.beginPath();
+ titleCtx.arc(cx+32,cy+25,6,0,Math.PI*2);
+ titleCtx.arc(cx+58,cy+25,6,0,Math.PI*2);
+ titleCtx.fill();
+ titleCtx.fillStyle="#f1c40f";
+ titleCtx.fillRect(cx-w/2+10,cy+h-14,52,14);
+ titleCtx.fillRect(cx-25,cy+h-14,52,14);
+ titleCtx.fillRect(cx+w/2-62,cy+h-14,52,14);
+ titleCtx.fillStyle="#fff";
+ titleCtx.fillRect(cx-72,cy-40,144,26);
+ titleCtx.fillStyle="#333";
+ titleCtx.font="18px sans-serif";
+ titleCtx.textAlign="center";
+ titleCtx.fillText("COUNTER",cx,cy-21);
+ titleCtx.textAlign="left";
+}
+
+let titleCharX=null,titleCharY=null;
+let titleCharDragging=false;
+let titleCharDragOffsetX=0,titleCharDragOffsetY=0;
+
+function getTitleCharPos(){
+ if(titleCharX===null){
+  titleCharX=titleCanvas.width*0.8;
+  titleCharY=titleCanvas.height-150;
+ }
+ titleCharX=Math.max(40,Math.min(titleCanvas.width-40,titleCharX));
+ titleCharY=Math.max(70,Math.min(titleCanvas.height-30,titleCharY));
+ return {x:titleCharX,y:titleCharY};
+}
+
+function titlePointerPos(e){
+ const rect=titleCanvas.getBoundingClientRect();
+ const t=e.touches&&e.touches[0];
+ const clientX=t?t.clientX:e.clientX;
+ const clientY=t?t.clientY:e.clientY;
+ return{
+  x:(clientX-rect.left)*(titleCanvas.width/rect.width),
+  y:(clientY-rect.top)*(titleCanvas.height/rect.height)
+ };
+}
+
+function titleCharDown(e){
+ const pos=titlePointerPos(e);
+ const c=getTitleCharPos();
+ const dx=pos.x-c.x,dy=pos.y-(c.y-10);
+ if(Math.hypot(dx,dy)<80){
+  titleCharDragging=true;
+  titleCharDragOffsetX=pos.x-c.x;
+  titleCharDragOffsetY=pos.y-c.y;
+  e.preventDefault();
+ }
+}
+
+function titleCharMove(e){
+ if(!titleCharDragging)return;
+ const pos=titlePointerPos(e);
+ titleCharX=pos.x-titleCharDragOffsetX;
+ titleCharY=pos.y-titleCharDragOffsetY;
+ e.preventDefault();
+}
+
+function titleCharUp(){
+ if(titleCharDragging){
+  const cx=titleCanvas.width/2;
+  const cy=titleCanvas.height-95;
+  const w=190,h=85;
+  if(titleCharX>cx-w/2-25 && titleCharX<cx+w/2+25 && titleCharY>cy-30 && titleCharY<cy+h+20){
+   titleCharDragging=false;
+   enterMiniGame();
+   return;
+  }
+ }
+ titleCharDragging=false;
+}
+
+titleCanvas.addEventListener("mousedown",titleCharDown);
+titleCanvas.addEventListener("mousemove",titleCharMove);
+window.addEventListener("mouseup",titleCharUp);
+titleCanvas.addEventListener("touchstart",titleCharDown,{passive:false});
+titleCanvas.addEventListener("touchmove",titleCharMove,{passive:false});
+titleCanvas.addEventListener("touchend",titleCharUp);
+
+/* ---------- mini restaurant game ---------- */
+
+const miniFoods=[
+ {emoji:"🍙",name:"おにぎり",price:10},
+ {emoji:"🍔",name:"ハンバーガー",price:30},
+ {emoji:"🍕",name:"ピザ",price:40},
+ {emoji:"🍤",name:"エビフライ",price:50}
+];
+
+let miniTables=[];
+let miniFoodSpots=[];
+let miniPlayer=null;
+let miniStartTime=0;
+const miniTimeLimit=60;
+
+function miniFoodPrice(base){
+ return Math.round(base*1.3/5)*5;
+}
+
+function setupMiniTables(){
+ miniTables=[
+  {x:250,y:170,r:45,order:[],served:[]},
+  {x:650,y:170,r:45,order:[],served:[]},
+  {x:250,y:380,r:45,order:[],served:[]},
+  {x:650,y:380,r:45,order:[],served:[]}
+ ];
+ miniFoodSpots=[
+  {x:748,y:445,food:miniFoods[0]},
+  {x:832,y:445,food:miniFoods[1]},
+  {x:748,y:495,food:miniFoods[2]},
+  {x:832,y:495,food:miniFoods[3]}
+ ];
+}
+
+function newMiniOrder(){
+ const n=2+Math.floor(Math.random()*3);
+ const order=[];
+ for(let i=0;i<n;i++){
+  order.push(miniFoods[Math.floor(Math.random()*miniFoods.length)].emoji);
+ }
+ return order;
+}
+
+function spawnMiniPlayer(){
+ miniPlayer={x:450,y:380,r:18,speed:4,carrying:[]};
+}
+
+function drawMiniScene(showBubbles){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#4caf50";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(canvas.width/2-60,10,120,36);
+ ctx.fillStyle="#333";
+ ctx.font="18px sans-serif";
+ ctx.textAlign="center";
+ ctx.fillText("出入口",canvas.width/2,34);
+
+ miniTables.forEach(t=>{
+  ctx.beginPath();
+  ctx.fillStyle="#fff";
+  ctx.arc(t.x,t.y,t.r,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle="#333";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  ctx.font="18px sans-serif";
+  t.served.forEach((s,i)=>{
+   ctx.fillText(s.emoji,t.x-18+i*16,t.y+6);
+  });
+
+  const outward=t.x<canvas.width/2?-1:1;
+  const hx=t.x+outward*(t.r+32);
+  const hy=t.y;
+  ctx.beginPath();
+  ctx.fillStyle="#ffcf9e";
+  ctx.arc(hx,hy,20,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle="#333";
+  ctx.stroke();
+  ctx.fillStyle="#111";
+  ctx.font="16px sans-serif";
+  ctx.fillText(":",hx-outward*8,hy+5);
+
+  if(showBubbles && t.order.length>0){
+   const text=t.order.join("");
+   ctx.font="20px sans-serif";
+   const w=Math.max(56,text.length*20+16);
+   const by=hy-72;
+   ctx.fillStyle="#fff";
+   ctx.fillRect(hx-w/2,by,w,32);
+   ctx.strokeStyle="#333";
+   ctx.strokeRect(hx-w/2,by,w,32);
+   ctx.fillText(text,hx,by+22);
+  }
+ });
+
+ ctx.fillStyle="#8b5a36";
+ ctx.fillRect(710,415,170,110);
+ miniFoodSpots.forEach(spot=>{
+  ctx.font="28px sans-serif";
+  ctx.fillText(spot.food.emoji,spot.x,spot.y+10);
+ });
+
+ ctx.textAlign="left";
+}
+
+function drawMiniPlayer(){
+ if(!miniPlayer)return;
+ ctx.beginPath();
+ ctx.fillStyle="#fff";
+ ctx.arc(miniPlayer.x,miniPlayer.y,miniPlayer.r,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#333";
+ ctx.lineWidth=2;
+ ctx.stroke();
+ ctx.font="16px sans-serif";
+ ctx.textAlign="left";
+ miniPlayer.carrying.forEach((f,i)=>{
+  ctx.fillText(f.emoji,miniPlayer.x-16+i*15,miniPlayer.y-24);
+ });
+}
+
+function miniReadyLoop(){
+ if(!readyState)return;
+ setupMiniTables();
+ drawMiniScene(false);
+ ctx.fillStyle="#111";
+ ctx.textAlign="center";
+ ctx.font=(canvas.width<600?"22px sans-serif":"30px sans-serif");
+ ctx.fillText("Spaceまたはタップでスタート",canvas.width/2,canvas.height/2);
+ ctx.textAlign="left";
+ requestAnimationFrame(miniReadyLoop);
+}
+
+function startMiniGame(){
+ initAudio();
+ stopCandyBgm();
+ readyState=false;
+ paused=false;
+ gameOver=false;
+ score=0;
+ miniStartTime=Date.now();
+ setupMiniTables();
+ miniTables.forEach(t=>{t.order=newMiniOrder();t.served=[];});
+ spawnMiniPlayer();
+ document.body.classList.add("playing");
+ document.getElementById("pauseModal").style.display="none";
+ document.getElementById("detailModal").style.display="none";
+ updatePauseBtn();
+ updateDetailBtn();
+ miniLoop();
+}
+
+function miniAction(){
+ if(!miniPlayer||gameOver||readyState||paused)return;
+
+ for(const spot of miniFoodSpots){
+  if(Math.hypot(miniPlayer.x-spot.x,miniPlayer.y-spot.y)<55){
+   if(miniPlayer.carrying.length<3){
+    miniPlayer.carrying.push(spot.food);
+    catchSound();
+   }
+   return;
+  }
+ }
+
+ for(const t of miniTables){
+  if(Math.hypot(miniPlayer.x-t.x,miniPlayer.y-t.y)<t.r+34){
+   const idx=miniPlayer.carrying.findIndex(f=>t.order.includes(f.emoji));
+   if(idx>=0){
+    const food=miniPlayer.carrying.splice(idx,1)[0];
+    const orderIdx=t.order.indexOf(food.emoji);
+    t.order.splice(orderIdx,1);
+    t.served.push({emoji:food.emoji,t:Date.now()});
+    score+=miniFoodPrice(food.price);
+    cookSound();
+   }
+   return;
+  }
+ }
+}
+
+function finalizeMiniGame(){
+ gameOver=true;
+ document.body.classList.remove("playing");
+ saveScore();
+ updatePauseBtn();
+ updateDetailBtn();
+}
+
+function miniUpdate(){
+ if(gameOver)return;
+ const elapsed=(Date.now()-miniStartTime)/1000;
+ if(elapsed>=miniTimeLimit){
+  finalizeMiniGame();
+  return;
+ }
+
+ let dx=0,dy=0;
+ if(keys["ArrowUp"]||keys["w"])dy-=1;
+ if(keys["ArrowDown"]||keys["s"])dy+=1;
+ if(keys["ArrowLeft"]||keys["a"])dx-=1;
+ if(keys["ArrowRight"]||keys["d"])dx+=1;
+ if(dx||dy){
+  const len=Math.hypot(dx,dy);
+  miniPlayer.x+=dx/len*miniPlayer.speed;
+  miniPlayer.y+=dy/len*miniPlayer.speed;
+  miniPlayer.x=Math.max(20,Math.min(canvas.width-20,miniPlayer.x));
+  miniPlayer.y=Math.max(60,Math.min(canvas.height-20,miniPlayer.y));
+ }
+
+ const now=Date.now();
+ miniTables.forEach(t=>{
+  while(t.served.length && now-t.served[0].t>1000){
+   t.served.shift();
+  }
+  if(t.order.length===0 && t.served.length===0){
+   t.order=newMiniOrder();
+  }
+ });
+}
+
+function miniDraw(){
+ drawMiniScene(true);
+ drawMiniPlayer();
+
+ const remain=Math.max(0,miniTimeLimit-Math.floor((Date.now()-miniStartTime)/1000));
+ ctx.fillStyle="#fff";
+ ctx.font="22px sans-serif";
+ ctx.fillText("スコア: "+score,20,35);
+ ctx.fillText("残り時間: "+remain+"秒",20,64);
+
+ ctx.font="15px sans-serif";
+ ctx.fillText("移動:矢印/WASD スペース:取る・置く",canvas.width-330,35);
+
+ if(gameOver){
+  ctx.fillStyle="rgba(0,0,0,0.6)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#fff";
+  ctx.textAlign="center";
+  ctx.font=(canvas.width<600?"32px sans-serif":"48px sans-serif");
+  ctx.fillText("TIME UP!",canvas.width/2,canvas.height/2-40);
+  ctx.font=(canvas.width<600?"22px sans-serif":"30px sans-serif");
+  ctx.fillText("最終スコア: "+score,canvas.width/2,canvas.height/2+10);
+  ctx.font=(canvas.width<600?"18px sans-serif":"24px sans-serif");
+  ctx.fillText("Enter / Spaceで再挑戦",canvas.width/2,canvas.height/2+50);
+  ctx.textAlign="left";
+ }
+}
+
+function miniLoop(){
+ if(paused)return;
+ miniUpdate();
+ miniDraw();
+ if(!gameOver && !paused)requestAnimationFrame(miniLoop);
+}
+
+function renderMiniScoreTable(){
+ let html="";
+ foods.forEach(f=>{
+  html+="<tr><td>"+f.emoji+" "+f.name+"</td><td>"+miniFoodPrice(f.price)+"</td></tr>";
+ });
+ document.getElementById("scoreTableBody").innerHTML=html;
+}
+
+function enterMiniGame(){
+ gameMode="mini";
+ isPhoneMode=false;
+ document.body.classList.remove("phone-mode");
+ canvas.width=900;
+ canvas.height=540;
+
+ document.getElementById("modePanel").style.display="none";
+ renderMiniScoreTable();
+
+ stopTitleBg();
+ document.getElementById("titleScreen").style.display="none";
+ document.getElementById("howToScreen").style.display="none";
+ document.getElementById("gameArea").style.display="block";
+
+ updateRankingTitle();
+ loadRanking();
+
+ titleHidden=true;
+ readyState=true;
+ gameOver=false;
+ paused=false;
+ setupMiniTables();
+ miniPlayer=null;
+ setModeButtonsEnabled(true);
+ updatePhoneStartBtn();
+ updatePauseBtn();
+ updateDetailBtn();
+ updatePhoneExitFsBtn();
+ requestAnimationFrame(miniReadyLoop);
+ requestAnimationFrame(()=>requestAnimationFrame(alignPriceTable));
+}
+
+function drawTitleCharacter(){
+ const c=getTitleCharPos();
+ const px=c.x,py=c.y;
+ const plateScale=1.7;
+ const s=1.3;
+
+ titleCtx.fillStyle="#ffcf66";
+ titleCtx.fillRect(px-15*s,py+25*s,30*s,38*s);
+
+ titleCtx.beginPath();
+ titleCtx.arc(px,py+15*s,17*s,0,Math.PI*2);
+ titleCtx.fillStyle="#ffd6a5";
+ titleCtx.fill();
+
+ titleCtx.fillStyle="#111";
+ const eyeY=py+10*s+(plateScale-1)*16;
+ titleCtx.fillRect(px-8*s,eyeY,4*s,4*s);
+ titleCtx.fillRect(px+4*s,eyeY,4*s,4*s);
+
+ titleCtx.fillStyle="#fff";
+ titleCtx.beginPath();
+ titleCtx.ellipse(px,py,42*plateScale,11*plateScale,0,0,Math.PI*2);
+ titleCtx.fill();
+ titleCtx.strokeStyle="#333";
+ titleCtx.stroke();
+
+ titleCtx.font=(28*s)+"px sans-serif";
+ titleCtx.fillText("🍕",px-46*s,py-16*s);
+ titleCtx.fillText("🍔",px-6*s,py-16*s);
+}
+
+function titleBgLoop(){
+ if(!titleBgRunning)return;
+ if(titleCanvas.width<10||titleCanvas.height<10){
+  requestAnimationFrame(titleBgLoop);
+  return;
+ }
+
+ const grad=titleCtx.createLinearGradient(0,0,0,titleCanvas.height);
+ grad.addColorStop(0,"#bdefff");
+ grad.addColorStop(1,"#fff7dd");
+ titleCtx.fillStyle=grad;
+ titleCtx.fillRect(0,0,titleCanvas.width,titleCanvas.height);
+
+ if(Math.random()<0.05 && titleBgItems.length<26){
+  spawnTitleBgItem(true);
+ }
+
+ for(let i=titleBgItems.length-1;i>=0;i--){
+  const it=titleBgItems[i];
+  it.y+=it.speed;
+  it.rot+=it.rotSpeed;
+  titleCtx.save();
+  titleCtx.translate(it.x,it.y);
+  titleCtx.rotate(it.rot);
+  titleCtx.font=it.size+"px sans-serif";
+  titleCtx.textAlign="center";
+  titleCtx.textBaseline="middle";
+  titleCtx.fillText(it.emoji,0,0);
+  titleCtx.restore();
+  if(it.y>titleCanvas.height+40)titleBgItems.splice(i,1);
+ }
+
+ drawTitleCounter();
+ drawTitleCharacter();
+
+ requestAnimationFrame(titleBgLoop);
+}
+
+function startTitleBg(){
+ resizeTitleBg();
+ if(!titleBgRunning){
+  titleBgItems=[];
+  for(let i=0;i<10;i++)spawnTitleBgItem(false);
+  titleBgRunning=true;
+  requestAnimationFrame(titleBgLoop);
+ }
+}
+
+function stopTitleBg(){
+ titleBgRunning=false;
+}
+
+function updatePhoneStartBtn(){
+ const b=document.getElementById("phoneStartBtn");
+ if(!b)return;
+ b.style.display=(readyState||gameOver)?"inline-block":"none";
+}
+
+function updatePauseBtn(){
+ const b=document.getElementById("pauseBtn");
+ if(!b)return;
+ b.style.display=(!readyState && !gameOver)?"block":"none";
+}
+
+function updateDetailBtn(){
+ const b=document.getElementById("detailBtn");
+ if(!b)return;
+ b.style.display=(gameMode==="main"&&gameOver)?"block":"none";
+}
+
+function showDetail(){
+ if(gameMode!=="main"||!gameOver)return;
+ const list=document.getElementById("detailList");
+ let html="";
+ foods.forEach(f=>{
+  html+="<li>"+f.emoji+f.name+" ×"+(foodCounts[f.name]||0)+"</li>";
+ });
+ html+="<li>👑高級フルコース ×"+(foodCounts["高級フルコース"]||0)+"</li>";
+ list.innerHTML=html;
+ document.getElementById("detailModal").style.display="flex";
+}
+
+function hideDetail(){
+ document.getElementById("detailModal").style.display="none";
+}
+
+function alignPriceTable(){
+ const panel=document.getElementById("priceTablePanel");
+ if(!panel)return;
+ if(document.body.classList.contains("phone-mode")){
+  panel.style.height="";
+  return;
+ }
+ panel.style.height="auto";
+ const naturalHeight=panel.scrollHeight;
+ const canvasRect=canvas.getBoundingClientRect();
+ const panelRect=panel.getBoundingClientRect();
+ if(canvasRect.height===0||panelRect.height===0)return;
+ const desiredHeight=canvasRect.bottom-panelRect.top;
+ const finalHeight=Math.max(desiredHeight,naturalHeight);
+ if(finalHeight>40){
+  panel.style.height=finalHeight+"px";
+ }
+}
+
+function togglePause(){
+ if(readyState||gameOver)return;
+ paused=!paused;
+ document.getElementById("pauseModal").style.display=paused?"flex":"none";
+ if(paused){
+  stopCandyBgm();
+ }else{
+  requestAnimationFrame(gameMode==="mini"?miniLoop:loop);
+ }
+}
+
+function restartFromTitle(){
+ paused=false;
+ gameOver=true;
+ stopCandyBgm();
+ document.body.classList.remove("playing");
+ readyState=false;
+ titleHidden=false;
+ isPhoneMode=false;
+ document.body.classList.remove("phone-mode");
+ document.getElementById("pauseModal").style.display="none";
+ document.getElementById("detailModal").style.display="none";
+ document.getElementById("gameArea").style.display="none";
+ document.getElementById("titleScreen").style.display="block";
+ document.getElementById("modePanel").style.display="";
+ gameMode="main";
+ setMode(difficultyMode);
+ setModeButtonsEnabled(true);
+ updatePhoneStartBtn();
+ updatePauseBtn();
+ updateDetailBtn();
+ updatePhoneExitFsBtn();
+ startTitleBg();
+}
+
+function restartToReady(){
+ paused=false;
+ gameOver=false;
+ stopCandyBgm();
+ document.body.classList.remove("playing");
+ document.getElementById("pauseModal").style.display="none";
+ document.getElementById("detailModal").style.display="none";
+ readyState=true;
+ items=[];
+ setModeButtonsEnabled(true);
+ updatePhoneStartBtn();
+ updatePauseBtn();
+ updateDetailBtn();
+ updatePhoneExitFsBtn();
+ if(gameMode==="mini"){
+  requestAnimationFrame(miniReadyLoop);
+ }else{
+  requestAnimationFrame(readyLoop);
+ }
+}
+
+function readyLoop(){
+ if(!readyState)return;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ drawKitchen();
+
+ ctx.textAlign="center";
+ ctx.fillStyle="#111";
+ ctx.font=(canvas.width<600?"bold 30px sans-serif":"bold 42px sans-serif");
+ ctx.fillText("雨時々エビフライ",canvas.width/2,canvas.height/2-40);
+
+ ctx.font=(canvas.width<600?"18px sans-serif":"24px sans-serif");
+ ctx.fillText(isPhoneMode?"下のスタートボタンをタップ":"スペースかクリックでスタート",canvas.width/2,canvas.height/2+10);
+ ctx.textAlign="left";
+
+ requestAnimationFrame(readyLoop);
+}
+
+/* ---------- fullscreen ---------- */
+
+function toggleFullscreen(){
+ if(!document.fullscreenElement){
+  fsWrapperEl.requestFullscreen().catch(()=>{});
+ }else{
+  document.exitFullscreen();
+ }
+}
+
+function updatePhoneExitFsBtn(){
+ const b=document.getElementById("phoneExitFsBtn");
+ if(!b)return;
+ const show=isPhoneMode && !!document.fullscreenElement && (readyState||gameOver);
+ b.style.display=show?"block":"none";
+}
+
+document.addEventListener("fullscreenchange",()=>{
+ const btn=document.getElementById("fullscreenBtn");
+ btn.textContent=document.fullscreenElement?"⛶ 全画面解除":"⛶ 全画面";
+ updatePhoneExitFsBtn();
+ requestAnimationFrame(()=>requestAnimationFrame(alignPriceTable));
+});
+
+function syncControlsWidth(){
+ const controls=document.querySelector(".controls");
+ if(!controls)return;
+ const rect=canvas.getBoundingClientRect();
+ if(rect.width>10)controls.style.width=rect.width+"px";
+}
+
+window.addEventListener("resize",()=>{
+ alignPriceTable();
+ resizeTitleBg();
+ syncControlsWidth();
+});
+
+/* ---------- audio ---------- */
+
+function initAudio(){
+ if(!audioCtx){
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audioCtx.state==="suspended") audioCtx.resume();
+}
+
+function setVolume(v){
+ masterVolume=v/100;
+}
+
+function beep(freq,duration,type="sine",volume=0.08){
+ if(!audioCtx)return;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type=type;
+ osc.frequency.value=freq;
+ gain.gain.value=volume*masterVolume;
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start();
+ gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+duration);
+ osc.stop(audioCtx.currentTime+duration);
+}
+
+function catchSound(){
+ beep(220,0.08,"square",0.06);
+ setTimeout(()=>beep(160,0.08,"square",0.05),70);
+}
+
+function cookSound(){
+ beep(500,0.06,"triangle",0.06);
+ setTimeout(()=>beep(700,0.06,"triangle",0.06),70);
+ setTimeout(()=>beep(900,0.08,"triangle",0.06),140);
+}
+
+function poisonSound(){
+ beep(180,0.12,"sawtooth",0.07);
+ setTimeout(()=>beep(120,0.16,"sawtooth",0.07),90);
+}
+
+function startCandyBgm(){
+ if(candyBgmTimer)return;
+ let notes=[660,740,880,740];
+ let i=0;
+ candyBgmTimer=setInterval(()=>{
+  beep(notes[i%notes.length],0.12,"sine",0.035);
+  i++;
+ },220);
+}
+
+function stopCandyBgm(){
+ if(candyBgmTimer){
+  clearInterval(candyBgmTimer);
+  candyBgmTimer=null;
+ }
+}
+
+/* ---------- ranking ---------- */
+
+function rankingKey(){
+ if(gameMode==="mini")return "cookRanking_mini";
+ return isPhoneMode?"cookRanking_phone":"cookRanking_desktop";
+}
+
+function updateRankingTitle(){
+ const t=document.getElementById("rankingTitle");
+ if(!t)return;
+ t.textContent="スコア";
+}
+
+function showDeleteConfirm(){
+ confirmBox.style.display="block";
+}
+
+function hideDeleteConfirm(){
+ confirmBox.style.display="none";
+}
+
+function deleteRanking(){
+ localStorage.removeItem(rankingKey());
+ hideDeleteConfirm();
+ loadRanking();
+ showNotice("ランキングを消去しました");
+}
+
+function chooseFood(){
+ const elapsed=(Date.now()-startTime)/1000;
+ const progress=Math.min(1,elapsed/timeLimit);
+
+ let list;
+ if(progress<0.35){
+  list=foods;
+ }else if(progress<0.7){
+  list=[
+   ...foods,
+   foods[2],foods[3],foods[4],foods[5],
+   foods[6],foods[7]
+  ];
+ }else{
+  list=[
+   foods[2],foods[3],foods[4],foods[5],
+   foods[5],foods[6],foods[6],
+   foods[7],foods[7],foods[7]
+  ];
+ }
+ return list[Math.floor(Math.random()*list.length)];
+}
+
+function showNotice(t){
+ notice=t;
+ noticeTimer=150;
+}
+
+function loadRanking(){
+ const data=JSON.parse(localStorage.getItem(rankingKey())||"[]");
+ rankingEl.innerHTML="";
+ if(data.length===0){
+  rankingEl.innerHTML="<li>まだなし</li>";
+  return;
+ }
+ data.slice(0,10).forEach(s=>{
+  const li=document.createElement("li");
+  li.textContent=s+"点";
+  rankingEl.appendChild(li);
+ });
+}
+
+function saveScore(){
+ if(saved)return;
+ saved=true;
+ let data=JSON.parse(localStorage.getItem(rankingKey())||"[]");
+ const before=JSON.stringify(data);
+ data.push(score);
+ data.sort((a,b)=>b-a);
+ data=data.slice(0,10);
+ localStorage.setItem(rankingKey(),JSON.stringify(data));
+ loadRanking();
+ if(JSON.stringify(data)!==before) showNotice("ランキング更新！");
+}
+
+/* ---------- game ---------- */
+
+function startGame(){
+ initAudio();
+ stopCandyBgm();
+
+ readyState=false;
+ paused=false;
+ setModeButtonsEnabled(false);
+ document.body.classList.add("playing");
+
+ player={
+  x:canvas.width/2-27,y:canvas.height-120,w:55,h:75,
+  speed:canvas.width<600?7:9,baseSpeed:canvas.width<600?7:9,
+  capacity:1,carrying:[],
+  candyUntil:0,
+  plateScale:1
+ };
+
+ setupKitchen();
+
+ items=[];
+ score=0;
+ gameOver=false;
+ saved=false;
+ keys={};
+ btn={left:false,right:false};
+ lastPressed=null;
+ spawnTimer=0;
+ startTime=Date.now();
+ candyDropped=false;
+ plateDropped=0;
+ specialDropped=false;
+ notice="";
+ noticeTimer=0;
+ flashTimer=0;
+ bonusScore=0;
+ baseScoreAtEnd=0;
+ foodCounts={};
+ foods.forEach(f=>foodCounts[f.name]=0);
+ foodCounts["高級フルコース"]=0;
+
+ document.getElementById("pauseModal").style.display="none";
+ document.getElementById("detailModal").style.display="none";
+ updatePhoneStartBtn();
+ updatePauseBtn();
+ updateDetailBtn();
+ updatePhoneExitFsBtn();
+ loop();
+}
+
+let lastPressed=null;
+
+function isLeftHeld(){
+ return !!(keys["ArrowLeft"]||keys["a"]||btn.left);
+}
+
+function isRightHeld(){
+ return !!(keys["ArrowRight"]||keys["d"]||btn.right);
+}
+
+function pressDir(dir){
+ if(dir==="left"){
+  btn.left=true;
+ }else{
+  btn.right=true;
+ }
+ lastPressed=dir;
+}
+
+function releaseDir(dir){
+ if(dir==="left"){
+  btn.left=false;
+  if(lastPressed==="left")lastPressed=isRightHeld()?"right":null;
+ }else{
+  btn.right=false;
+  if(lastPressed==="right")lastPressed=isLeftHeld()?"left":null;
+ }
+}
+
+document.addEventListener("keydown",e=>{
+ keys[e.key]=true;
+ if(e.key==="ArrowLeft"||e.key==="a")lastPressed="left";
+ if(e.key==="ArrowRight"||e.key==="d")lastPressed="right";
+ if(e.key==="Enter"||e.key===" "){
+  if(!titleHidden){
+   beginGameScreen(false);
+  }else if(readyState||gameOver){
+   if(gameMode==="mini")startMiniGame();else startGame();
+  }else if(gameMode==="mini" && e.key===" " && !paused){
+   e.preventDefault();
+   miniAction();
+  }
+ }
+ if(e.key==="Tab"){
+  if(!readyState && !gameOver){
+   e.preventDefault();
+   togglePause();
+  }
+ }
+ if((e.key==="r"||e.key==="R") && paused){
+  restartToReady();
+ }
+});
+
+document.addEventListener("keyup",e=>{
+ keys[e.key]=false;
+ if(e.key==="ArrowLeft"||e.key==="a"){
+  if(lastPressed==="left")lastPressed=isRightHeld()?"right":null;
+ }
+ if(e.key==="ArrowRight"||e.key==="d"){
+  if(lastPressed==="right")lastPressed=isLeftHeld()?"left":null;
+ }
+});
+
+canvas.addEventListener("click",()=>{
+ if(readyState||gameOver){
+  if(gameMode==="mini")startMiniGame();else startGame();
+ }
+});
+
+function handlePhoneDragTouch(e){
+ if(!isPhoneMode||!player||gameOver||readyState||paused)return;
+ const rect=canvas.getBoundingClientRect();
+ const touch=e.touches[0];
+ if(!touch)return;
+ const scaleX=canvas.width/rect.width;
+ const x=(touch.clientX-rect.left)*scaleX;
+ player.x=Math.max(0,Math.min(canvas.width-player.w,x-player.w/2));
+ e.preventDefault();
+}
+
+canvas.addEventListener("touchstart",handlePhoneDragTouch,{passive:false});
+canvas.addEventListener("touchmove",handlePhoneDragTouch,{passive:false});
+
+function spawnItem(){
+ const elapsed=(Date.now()-startTime)/1000;
+
+ if(!specialDropped && elapsed>=48){
+  specialDropped=true;
+
+  const fromLeft=Math.random()<0.5;
+  const edgeX=fromLeft
+    ? Math.random()*160+20
+    : canvas.width-200+Math.random()*160;
+
+  items.push({
+   kind:"food",
+   special:true,
+   emoji:"👑",
+   name:"高級フルコース",
+   price:specialFoodPrice(),
+   x:edgeX,
+   y:-50,
+   speed:6.5*speedMultiplier(),
+   big:1.7
+  });
+  return;
+ }
+
+ if(plateDropped<3 && player.capacity<3){
+  let chance=plateDropped===0?0.13:plateDropped===1?0.11:0.09;
+  if(Math.random()<chance){
+   plateDropped++;
+   items.push({
+    kind:"plate",
+    emoji:"🍽️",
+    x:Math.random()*(canvas.width-80)+40,
+    y:-45,
+    speed:3.4*speedMultiplier(),
+    big:1.45
+   });
+   return;
+  }
+ }
+
+ if(!candyDropped && Math.random()<0.07){
+  candyDropped=true;
+  items.push({
+   kind:"candy",
+   emoji:"🍬",
+   x:Math.random()*(canvas.width-80)+40,
+   y:-45,
+   speed:3.6*speedMultiplier(),
+   big:1.45
+  });
+  return;
+ }
+
+ if(difficultyMode!=="easy"){
+  const poisonFraction=difficultyMode==="hard"?0.25:(1/6);
+  if(Math.random()<poisonFraction){
+   items.push({
+    kind:"poison",
+    emoji:"🧪",
+    price:poisonPenalty(),
+    x:Math.random()*(canvas.width-80)+40,
+    y:-45,
+    speed:(4.4+Math.random()*2)*speedMultiplier(),
+    big:0.7
+   });
+   return;
+  }
+ }
+
+ const f=chooseFood();
+ items.push({
+  kind:"food",
+  special:false,
+  emoji:f.emoji,
+  name:f.name,
+  price:adjustedFoodPrice(f.price),
+  x:Math.random()*(canvas.width-80)+40,
+  y:-40,
+  speed:(3.2+Math.random()*3)*speedMultiplier(),
+  big:1
+ });
+}
+
+function computeBonus(secondsSurvived){
+ const rate=difficultyMode==="hard"?15:difficultyMode==="normal"?5:2;
+ return Math.floor(secondsSurvived)*rate;
+}
+
+function finalizeGame(){
+ gameOver=true;
+ stopCandyBgm();
+ document.body.classList.remove("playing");
+
+ const secondsSurvived=Math.min(timeLimit,(Date.now()-startTime)/1000);
+ baseScoreAtEnd=score;
+ bonusScore=computeBonus(secondsSurvived);
+ score+=bonusScore;
+ saveScore();
+ setModeButtonsEnabled(true);
+ updatePhoneStartBtn();
+ updatePauseBtn();
+ updateDetailBtn();
+ updatePhoneExitFsBtn();
+}
+
+function update(){
+ if(gameOver)return;
+
+ const now=Date.now();
+ const elapsed=(now-startTime)/1000;
+
+ if(elapsed>=timeLimit){
+  finalizeGame();
+  return;
+ }
+
+ const candyActive=now<player.candyUntil;
+ player.speed=candyActive?player.baseSpeed+5:player.baseSpeed;
+
+ if(candyActive){
+  startCandyBgm();
+ }else{
+  stopCandyBgm();
+ }
+
+ if(lastPressed==="left")player.x-=player.speed;
+ else if(lastPressed==="right")player.x+=player.speed;
+
+ player.x=Math.max(0,Math.min(canvas.width-player.w,player.x));
+
+ const spawnThreshold=difficultyMode==="hard"?11:difficultyMode==="normal"?15:20;
+ spawnTimer++;
+ if(spawnTimer>spawnThreshold){
+  spawnItem();
+  spawnTimer=0;
+ }
+
+ for(let i=items.length-1;i>=0;i--){
+  const it=items[i];
+  it.y+=it.speed;
+
+  const catchRange=18+player.plateScale*12;
+
+  const hit=
+   it.x>player.x-catchRange &&
+   it.x<player.x+player.w+catchRange &&
+   it.y+30>player.y-24 &&
+   it.y<player.y+35;
+
+  if(hit){
+   if(it.kind==="food"&&player.carrying.length<player.capacity){
+    player.carrying.push(it);
+    catchSound();
+    items.splice(i,1);
+   }else if(it.kind==="poison"){
+    if(!candyActive && player.carrying.length<player.capacity){
+     player.carrying.push(it);
+     catchSound();
+     items.splice(i,1);
+    }
+   }else if(it.kind==="plate"){
+    if(player.capacity<3)player.capacity++;
+    player.plateScale=Math.min(1.55,player.plateScale+0.25);
+    items.splice(i,1);
+   }else if(it.kind==="candy"){
+    player.candyUntil=Date.now()+10000;
+    items.splice(i,1);
+   }
+   continue;
+  }
+
+  if(it.y>canvas.height)items.splice(i,1);
+ }
+
+ const inKitchen=
+  player.carrying.length>0 &&
+  player.x+player.w>kitchen.x &&
+  player.x<kitchen.x+kitchen.w;
+
+ if(inKitchen){
+  let poisonDelivered=false;
+  for(const f of player.carrying){
+   score+=f.price;
+   if(f.kind==="poison")poisonDelivered=true;
+   if(f.kind==="food")foodCounts[f.name]=(foodCounts[f.name]||0)+1;
+  }
+  if(poisonDelivered){
+   poisonSound();
+   flashTimer=20;
+  }else{
+   cookSound();
+  }
+  player.carrying=[];
+ }
+
+ if(noticeTimer>0)noticeTimer--;
+ if(flashTimer>0)flashTimer--;
+}
+
+function drawGlowEmoji(it){
+ const pulse=1+Math.sin(Date.now()/120)*0.08;
+ const size=34*(it.big||1)*pulse;
+
+ const isGlowKind=it.kind==="plate"||it.kind==="candy"||it.kind==="poison"||it.special;
+
+ if(isGlowKind){
+  ctx.save();
+  ctx.shadowColor=it.special?"gold":it.kind==="candy"?"#ff4fd8":it.kind==="poison"?"#8a2be2":"#8fd3ff";
+  ctx.shadowBlur=it.kind==="poison"?14:25;
+  ctx.font=size+"px sans-serif";
+  ctx.fillText(it.emoji,it.x,it.y);
+  ctx.restore();
+
+  if(it.kind!=="poison"){
+   ctx.strokeStyle=it.special?"gold":it.kind==="candy"?"#ff4fd8":"#4aa3ff";
+   ctx.lineWidth=3;
+   ctx.beginPath();
+   ctx.arc(it.x+20,it.y-15,28*(it.big||1),0,Math.PI*2);
+   ctx.stroke();
+  }
+ }else{
+  ctx.font="34px sans-serif";
+  ctx.fillText(it.emoji,it.x,it.y);
+ }
+}
+
+function drawKitchen(){
+ ctx.fillStyle="#d7d7d7";
+ ctx.fillRect(kitchen.x-20,kitchen.y-70,kitchen.w+40,40);
+
+ ctx.fillStyle="#8b5a36";
+ ctx.fillRect(kitchen.x,kitchen.y,kitchen.w,kitchen.h);
+
+ ctx.fillStyle="#dfe6e9";
+ ctx.fillRect(kitchen.x+18,kitchen.y+15,80,38);
+
+ ctx.fillStyle="#7f8c8d";
+ ctx.beginPath();
+ ctx.arc(kitchen.x+58,kitchen.y+34,20,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#333";
+ ctx.fillRect(kitchen.x+120,kitchen.y+18,90,40);
+
+ ctx.fillStyle="#ff6b35";
+ ctx.beginPath();
+ ctx.arc(kitchen.x+145,kitchen.y+38,9,0,Math.PI*2);
+ ctx.arc(kitchen.x+185,kitchen.y+38,9,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#f1c40f";
+ ctx.fillRect(kitchen.x+15,kitchen.y+75,55,22);
+ ctx.fillRect(kitchen.x+95,kitchen.y+75,55,22);
+ ctx.fillRect(kitchen.x+175,kitchen.y+75,55,22);
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(kitchen.x+30,kitchen.y-50,180,35);
+
+ ctx.fillStyle="#333";
+ ctx.font="24px sans-serif";
+ ctx.fillText("COUNTER",kitchen.x+62,kitchen.y-25);
+}
+
+function drawPlayer(){
+ const now=Date.now();
+ const candyActive=now<player.candyUntil;
+
+ ctx.fillStyle=candyActive?"#ff7ad9":"#ffcf66";
+ ctx.fillRect(player.x+13,player.y+25,30,38);
+
+ ctx.beginPath();
+ ctx.arc(player.x+28,player.y+15,17,0,Math.PI*2);
+ ctx.fillStyle="#ffd6a5";
+ ctx.fill();
+
+ ctx.fillStyle="#111";
+ const eyeY=player.y+10+(player.plateScale-1)*16;
+ ctx.fillRect(player.x+20,eyeY,4,4);
+ ctx.fillRect(player.x+32,eyeY,4,4);
+
+ ctx.fillStyle=candyActive?"#ffe66d":"#fff";
+ ctx.beginPath();
+ ctx.ellipse(player.x+28,player.y,42*player.plateScale,11*player.plateScale,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#333";
+ ctx.stroke();
+
+ ctx.font="25px sans-serif";
+ for(let i=0;i<player.carrying.length;i++){
+  ctx.fillText(player.carrying[i].emoji,player.x+2+i*22,player.y-15);
+ }
+
+ if(candyActive){
+  const ratio=(player.candyUntil-Date.now())/10000;
+  ctx.fillStyle="#ddd";
+  ctx.fillRect(player.x-15,player.y-50,90,10);
+  ctx.fillStyle="#ff5ac8";
+  ctx.fillRect(player.x-15,player.y-50,90*ratio,10);
+  ctx.strokeStyle="#333";
+  ctx.strokeRect(player.x-15,player.y-50,90,10);
+ }
+}
+
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ drawKitchen();
+
+ for(const it of items){
+  drawGlowEmoji(it);
+  if(it.kind==="food"){
+   ctx.fillStyle=it.special?"#d35400":"#111";
+   ctx.font="15px sans-serif";
+   ctx.fillText("+"+it.price,it.x+5,it.y+18);
+  }else if(it.kind==="poison"){
+   ctx.fillStyle="#8a2be2";
+   ctx.font="15px sans-serif";
+   ctx.fillText(it.price,it.x+5,it.y+18);
+  }
+ }
+
+ drawPlayer();
+
+ const remain=Math.max(0,timeLimit-Math.floor((Date.now()-startTime)/1000));
+
+ ctx.fillStyle="#111";
+ ctx.font="23px sans-serif";
+ ctx.fillText("スコア: "+score,20,35);
+ ctx.fillText("残り時間: "+remain+"秒",20,68);
+ ctx.fillText("持てる数: "+player.carrying.length+" / "+player.capacity,20,101);
+
+ const modeLabel=difficultyMode==="easy"?"イージー":difficultyMode==="normal"?"ノーマル":"ハード";
+ ctx.font="18px sans-serif";
+ if(canvas.width>600){
+  ctx.fillText("操作：← → / A D",canvas.width-230,35);
+  ctx.fillText("モード："+modeLabel,canvas.width-230,60);
+ }else{
+  ctx.fillText("モード："+modeLabel,20,130);
+ }
+
+ if(flashTimer>0){
+  ctx.save();
+  ctx.globalAlpha=Math.min(0.35,flashTimer/20*0.35);
+  ctx.fillStyle="#8a2be2";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.restore();
+ }
+
+ if(noticeTimer>0){
+  const nbW=Math.min(340,canvas.width-40);
+  const nbX=canvas.width/2-nbW/2;
+  ctx.fillStyle="rgba(255,230,80,0.95)";
+  ctx.fillRect(nbX,90,nbW,55);
+  ctx.strokeStyle="#333";
+  ctx.strokeRect(nbX,90,nbW,55);
+
+  ctx.fillStyle="#111";
+  ctx.font=(canvas.width<600?"18px sans-serif":"24px sans-serif");
+  ctx.textAlign="center";
+  ctx.fillText(notice,canvas.width/2,128);
+  ctx.textAlign="left";
+ }
+
+ if(gameOver){
+  ctx.fillStyle="rgba(0,0,0,0.6)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#fff";
+  ctx.textAlign="center";
+
+  ctx.font=(canvas.width<600?"30px sans-serif":"54px sans-serif");
+  ctx.fillText("TIME UP!",canvas.width/2,canvas.height/2-80);
+
+  ctx.font=(canvas.width<600?"22px sans-serif":"32px sans-serif");
+  ctx.fillText("最終スコア: "+score,canvas.width/2,canvas.height/2-20);
+
+  if(bonusScore>0){
+   ctx.font=(canvas.width<600?"16px sans-serif":"20px sans-serif");
+   ctx.fillText("(基本 "+baseScoreAtEnd+" + ボーナス "+bonusScore+")",canvas.width/2,canvas.height/2+20);
+   ctx.font=(canvas.width<600?"20px sans-serif":"30px sans-serif");
+   ctx.fillText(isPhoneMode?"スタートボタンで再挑戦":"Enter / Spaceで再挑戦",canvas.width/2,canvas.height/2+70);
+  }else{
+   ctx.font=(canvas.width<600?"20px sans-serif":"30px sans-serif");
+   ctx.fillText(isPhoneMode?"スタートボタンで再挑戦":"Enter / Spaceで再挑戦",canvas.width/2,canvas.height/2+40);
+  }
+  ctx.textAlign="left";
+ }
+}
+
+function loop(){
+ if(paused)return;
+ update();
+ draw();
+ if(!gameOver && !paused)requestAnimationFrame(loop);
+}
+
+loadRanking();
+setMode(difficultyMode);
+startTitleBg();
+</script>
+</body>
+</html>
